@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-sites data-title="Kerrie Vincent, designer">
+<head>
+<meta charset="utf-8">
+<title>Kerrie Vincent, designer</title>
+<meta name="description" content="The portfolio of Kerrie Vincent, a designer who makes brands, films, 3D, websites, eLearning and the tools teams use every day.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="f/host-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="rb/story.css">
+<link rel="stylesheet" href="story-elearning.css">
+<link rel="stylesheet" href="motion.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to the work</a>
+<header class="g">
+  <a class="mark" href="#home">Vincent &amp; Vincent</a>
+  <button type="button" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i><i></i></button>
+  <nav id="menu" aria-label="Main">
+    <a data-nav href="#home"><span class="roll" data-t="Home"><span>Home</span></span></a>
+    <a data-nav="work" href="#work"><span class="roll" data-t="Work"><span>Work</span></span></a>
+    <a data-nav href="#about"><span class="roll" data-t="About me"><span>About me</span></span></a>
+    <a data-nav href="#message"><span class="roll" data-t="Message me"><span>Message me</span></span></a>
+    <a href="cv/Kerrie-Vincent-CV.pdf" download="Kerrie-Vincent-CV.pdf" aria-label="Download my CV"><span class="roll" data-t="CV"><span>CV</span></span></a>
+  </nav>
+</header>
+
+<main>
+  <div id="home">
+    <section class="hero g" id="top" data-ground="paper">
+      <h1>Designed <br class="slim">with the <br class="wide">speed <br class="slim">of thought</h1>
+      <div class="pills" id="pick" role="group" aria-label="Show one type of work"></div>
+    </section>
+
+    <section class="work" id="work" data-ground="paper">
+      <div class="bar"><div class="pills" id="types" role="group" aria-label="Show one type of work"></div></div>
+      <div class="g shelf"><h2 id="shelf-h" aria-live="polite">All work</h2><p id="shelf-p"></p></div>
+      <ul class="g" id="grid" aria-labelledby="shelf-h"></ul>
+    </section>
+
+    <div class="run" id="run" aria-hidden="true"><div></div></div>
+
+    <section class="about" id="about" data-ground="lilac">
+      <div class="stage">
+        <canvas aria-hidden="true"></canvas>
+        <div class="words">
+          <h2>Hello, I’m Kerrie Vincent.</h2>
+          <p>I’m a designer who makes brands, films, 3D, websites and eLearning. I also build tools that take the slow, repetitive part out of a job, and I train the people who’ll be using them.</p>
+          <p><a class="mail" href="mailto:kerrielouisedesign@outlook.com">kerrielouisedesign@outlook.com</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="how g" id="how" data-ground="paper" aria-labelledby="how-h">
+      <h2 id="how-h">How I work</h2>
+    </section>
+
+    <section class="message g" id="message" data-ground="lilac">
+      <h2>Tell me what <br>you’re working on.</h2>
+      <p id="stackline"></p>
+      <div id="formhere"></div>
+    </section>
+  </div>
+  <article id="case" hidden></article>
+</main>
+
+<footer>
+  <div class="g feet">
+    <nav class="f-work" aria-label="Work by type"><h2>Work</h2><ul id="f-types"></ul></nav>
+    <nav class="f-pages" aria-label="Pages"><h2>Pages</h2><ul><li><a href="#home">Home</a></li><li><a href="#work">All work</a></li><li><a href="#about">About me</a></li><li><a href="cv/Kerrie-Vincent-CV.pdf" download="Kerrie-Vincent-CV.pdf">Download my CV</a></li></ul></nav>
+    <div class="f-hello"><h2>Say hello</h2><a class="big-mail" href="mailto:kerrielouisedesign@outlook.com">kerrielouisedesign<wbr>@outlook.com</a><a class="pill" href="#message">Message me</a></div>
+  </div>
+  <p class="wordmark" aria-hidden="true"></p>
+  <div class="g last"><p>©2026 Vincent &amp; Vincent</p><button type="button" data-pause>Pause films</button><a href="#home" data-top>Back to top</a></div>
+</footer>
+
+<script src="data.js"></script>
+<script src="core.js"></script>
+<script src="icons.js"></script>
+<script src="lenis.min.js"></script>
+<script src="lib/gsap.min.js"></script>
+<script src="lib/ScrollTrigger.min.js"></script>
+<script type="module" src="app.js"></script>
+<script src="cv.js"></script>
+</body>
+</html>
