@@ -1,6 +1,6 @@
 # Kerrie Vincent, portfolio
 
-Twenty projects across brand identity, eLearning, websites, animation, 3D and AI.
+Seventeen projects across brand identity, eLearning, websites, animation and 3D.
 
 - `index.html` is the portfolio. Every project has its own case study.
 - `sites/` holds the finished websites. Each one opens from its case study in `sites/view.html`, with a way back at the top.

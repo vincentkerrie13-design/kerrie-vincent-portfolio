@@ -12,7 +12,7 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
 /* The way to the real website: big, in the opening of every case study and again at the end.
    The published site opens it in the same tab, where a button on the website brings you back. */
-const visitTag = ([label, url]) => `<a class="visit" href="${url}" ${NEAR && url.startsWith("sites/") ? "" : 'target="_blank" rel="noopener"'}><span>${label}</span><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>`;
+const visitTag = ([label, url]) => `<a class="visit" href="${url}" ${url[0] === "#" || (NEAR && url.startsWith("sites/")) ? "" : 'target="_blank" rel="noopener"'}><span>${label}</span><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>`;
 
 function mediaTag(m, { eager = false, alt = m.cap } = {}) {
   if (m.kind === "f") return `<video src="${m.src}" poster="${m.poster}" width="${m.w}" height="${m.h}" controls playsinline preload="metadata" aria-label="${alt}">${m.subs ? `<track kind="captions" srclang="en" label="English" src="${m.subs}">` : ""}</video>`;

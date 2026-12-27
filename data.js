@@ -9,8 +9,7 @@ const TYPES = [
   { id: "decks", name: "Slide decks" },
   { id: "websites", name: "Websites" },
   { id: "animation", name: "Animation" },
-  { id: "3d", name: "3D work" },
-  { id: "ai", name: "AI tools" }
+  { id: "3d", name: "3D work" }
 ];
 
 const v = (src, w, h, cap, still = "jpg") => ({ kind: "v", src: `m/${src}.mp4`, poster: `m/${src}.${still}`, w, h, cap });
@@ -18,9 +17,8 @@ const i = (src, w, h, cap) => ({ kind: "i", src: `m/${src}`, w, h, cap });
 
 /* On the published site every website sits next door in sites/. Anywhere else the links go to its public copy on GitHub, or to its own page if it has none. */
 const NEAR = document.documentElement.hasAttribute("data-sites");
-const ONLINE = ["stop-whaling", "house-of-feline", "lagoon", "leave-the-sun", "let-it-come-back", "splodge", "umbra", "blender-library"];
+const ONLINE = ["stop-whaling", "house-of-feline", "lagoon", "leave-the-sun", "splodge", "umbra"];
 const site = (folder, id, at = "") => NEAR ? `sites/view.html?${folder}${at}` : ONLINE.includes(folder) ? `https://vincentkerrie13-design.github.io/${folder}/${at.slice(at.indexOf("#")).replace(/^[^#].*/, "")}` : `sites/view.html?${folder}${at}`;
-const inLibrary = (from, section) => site("blender-library", "", `&from=${from}#${section}`);
 
 const WORK = [
   {
@@ -81,7 +79,7 @@ const WORK = [
     note: "A made-up shop with sample products and prices. Nothing is sold."
   },
   {
-    id: "house-of-feline", hero: ["#f7a8c4", "#2a0f33"], name: "House of Feline", types: ["brand", "websites", "animation", "decks", "ai"],
+    id: "house-of-feline", hero: ["#f7a8c4", "#2a0f33"], name: "House of Feline", types: ["brand", "websites", "animation", "decks"],
     card: { file: "feline", icon: "brand", skill: "Brand, art direction and packaging" },
     tag: "Eight real cats, dressed as the divas they already are.",
     desc: "A cat food brand for people who work for their cats, fronted by eight divas.",
@@ -101,7 +99,7 @@ const WORK = [
       ["Made of scrap", "The robots’ bodies are headlamps, tape reels, paint tins and a gramophone horn. They move a little unevenly, like stop motion, across twenty-four scenes."]
     ],
     tools: ["Blender"],
-    links: [["See the robots in the Blender Library", inLibrary("small-hours", "odd-machines")]],
+    links: [["See the robots in the Blender Library", "#p-blender-library"]],
     cover: { kind: "v", src: "g/splendid.mp4", poster: "g/splendid.webp", w: 1280, h: 720, cap: "Rain, Moon, the Splendid and Hush" },
     film: { kind: "f", src: "m/splendid.mp4", poster: "m/splendid.webp", w: 1920, h: 1080, subs: "m/splendid.vtt", cap: "Have a Splendid Day, the film, six minutes, with sound" },
     media: [
@@ -115,7 +113,7 @@ const WORK = [
     note: "The voices are computer voices. With thanks to CG Loop."
   },
   {
-    id: "elearning-factory", hero: ["#1a49f2", "#fff"], name: "E-Learning Factory", types: ["elearning", "animation", "ai"],
+    id: "elearning-factory", hero: ["#1a49f2", "#fff"], name: "E-Learning Factory", types: ["elearning", "animation"],
     card: { file: "factory", icon: "elearning", skill: "Course production" },
     tag: "Your script in. A finished course out, in days.",
     desc: "A production line I built that takes a finished script and turns it into a narrated, interactive course in days. Four courses have come off it so far.",
@@ -213,7 +211,7 @@ const WORK = [
     desc: "A one-wheeled robot fox, a young inventor, a hover-pod racer, a petal-headed alien and a villain whose thoughts won’t fit in his head. Drawn first, then modelled, lit and animated in Blender.",
     parts: [["Drawn first", "Every character started as a pencil sketch, and the 3D models are built from the measurements of those drawings."]],
     tools: ["Blender"],
-    links: [["Meet them in the Blender Library", inLibrary("fuse-and-juno", "fuse-and-juno")]],
+    links: [["Meet them in the Blender Library", "#p-blender-library"]],
     cover: { kind: "v", src: "g/fusejuno.mp4", poster: "g/fusejuno.webp", w: 1280, h: 720, cap: "The cast of Brightside" }   /* the page itself is bright/story.js */
   },
   {
@@ -246,22 +244,6 @@ const WORK = [
     links: [["Visit the Umbra website", site("umbra", "TUHnzdU3XhEChHWStsaJey")]],
     cover: { kind: "v", src: "g/umbralight.mp4", poster: "g/umbralight.webp", w: 1920, h: 1080, cap: "Move, and the light follows you" },
     media: [i("umbra-lit.jpg", 1300, 1300, "The earbuds with the lights up"), i("umbra-dark.jpg", 1300, 1300, "Only the edges showing"), v("umbra", 1920, 1080, "The launch film"), i("w-umbra-7.webp", 1280, 720, "Made to vanish")],
-  },
-  {
-    id: "let-it-come-back", hero: ["#dfe6df", "#12281f"], name: "Let It Come Back", types: ["animation", "websites", "ai"],
-    card: { file: "eagle", icon: "animation", skill: "Scroll-controlled film" },
-    tag: "A climate film you wind back with your own choices.",
-    desc: "A climate campaign where scrolling plays the film, the headline sits behind the trees, and each small promise winds the damage back.",
-    parts: [
-      ["Something to do", "Most climate campaigns show you what’s being lost and leave you there. Here you pick from nine everyday actions, and the film runs backwards."],
-      ["The film", "It goes from forest to fog to open sea as you scroll."],
-      ["Type in the trees", "The headline passes behind the eagle and the treetops, frame by frame, as if it had been filmed there."]
-    ],
-    tools: ["WebGL", "JavaScript"],
-    links: [["Visit the Let It Come Back website", site("let-it-come-back", "3JtHDe28W23iGNnf78PePZ")]],
-    cover: { kind: "v", src: "g/eagle.mp4", poster: "g/eagle.webp", w: 1280, h: 720, cap: "Scrolling plays the film" },
-    media: [i("w-eagle-2.webp", 1280, 720, "The headline forms out of the fog"), i("w-eagle-7.webp", 1280, 720, "The ending changes with what you chose")],
-    note: "Not a real campaign. The footage was made with AI."
   },
   {
     id: "lagoon", hero: ["#ff6f91", "#2a0a2c"], name: "Lagoon", types: ["websites", "animation"],
@@ -299,15 +281,21 @@ const WORK = [
     id: "blender-library", hero: ["#5fd6ee", "#15132b"], name: "Blender Library", types: ["3d", "animation"],
     card: { file: "library", icon: "3d", skill: "3D modelling and animation" },
     tag: "Characters, cans and earbuds, all on a loop.",
-    desc: "A gallery of short 3D studies: characters, products, fruit, glass and water, each one a loop.",
+    desc: "Everything I’ve modelled and animated in Blender, in one place: characters, a tractor, earbuds, cans, fruit, glass and water.",
     parts: [
-      ["What’s in it", "A tractor, robots and other characters, light, glass, water, and a pair of earbuds modelled, rigged and animated from scratch."],
-      ["Where it goes", "The water drops, the pour and the earbuds all ended up in other projects on this site."]
+      ["What’s in it", "Robots and other characters, a tractor, light, glass, water, and a pair of earbuds modelled, rigged and animated from scratch."],
+      ["Where it goes", "The tractor, the robots, the drinks can and the earbuds all have projects of their own on this site."]
     ],
     tools: ["Blender"],
-    links: [["See the Blender gallery", site("blender-library", "")], ["Drive the tractor in 3D", "https://vincentkerrie13-design.github.io/fallow-180/"]],
-    cover: { kind: "v", src: "g/library.mp4", poster: "g/library.webp", w: 1280, h: 720, cap: "Twelve of the studies" },
-    media: [{ kind: "f", src: "m/fallow-harvest.mp4", poster: "m/fallow-harvest.jpg", w: 1920, h: 1080, cap: "The Fallow 180 tractor at work in the harvest" }, i("fallow-front.jpg", 1600, 900, "The tractor in red paint, with a cream roof and wheels"), { kind: "v", src: "g/buds.mp4", poster: "g/buds.webp", w: 1920, h: 1080, cap: "One move: the lid opens and the earbuds float out" }, v("w-buds-colours", 1920, 1080, "The same scene in four more colours"), v("w-library-pour", 1280, 720, "A simulated pour over floating ice")],
+    links: [["Drive the tractor in 3D", "https://vincentkerrie13-design.github.io/fallow-180/"]],
+    cover: { kind: "f", src: "m/fallow-harvest.mp4", poster: "m/fallow-harvest.jpg", w: 1920, h: 1080, cap: "The Fallow 180 tractor at work in the harvest" },
+    /* one page for all the Blender work: heading, then file (without its ending), the ending of its still, and its name */
+    gallery: [
+      ["Characters and machines", [["m/t-splendid", "webp", "The Splendid"], ["m/t-rain", "webp", "Rain"], ["m/t-moon", "webp", "Moon"], ["m/t-hush", "webp", "Hush"], ["m/b-sh_night", "jpg", "Rain and Moon at night"], ["m/t-luna", "webp", "Luna"], ["m/t-fuse", "webp", "Fuse"], ["m/t-juno", "webp", "Juno"], ["m/t-bo", "webp", "Bo"], ["m/t-blip", "webp", "Blip"], ["m/t-doc", "webp", "Dr Overthink"], ["g/fallowturn", "webp", "Fallow 180 tractor"]]],
+      ["Earbuds", [["m/b-umbra", "jpg", "Umbra"], ["m/b-umbra_macro", "jpg", "Along the lid"], ["m/b-umbra_reveal", "jpg", "The reveal"], ["g/buds", "webp", "Cyan"], ["m/b-pods_white", "jpg", "White"], ["m/b-pods_yellow", "jpg", "Yellow"], ["m/b-pods_pink", "jpg", "Pink"], ["m/b-pods_blue", "jpg", "Blue"], ["g/budsbuild", "webp", "How they fit together"]]],
+      ["Drinks and fruit", [["g/rindturn", "webp", "The rind can"], ["m/w-library-pour", "jpg", "The pour"], ["m/b-pour_glass", "jpg", "Ice in the glass"], ["m/b-cut_citrus", "jpg", "Cut citrus"], ["m/b-drops_lime", "jpg", "Wet lime"], ["m/b-lime", "jpg", "Lime"], ["m/b-banana", "jpg", "Banana"], ["m/b-wet_trio", "jpg", "Fruit trio"], ["m/b-dark_lemon", "jpg", "Lemon at night"]]]
+    ],
+    media: [i("fallow-front.jpg", 1600, 900, "The tractor in red paint, with a cream roof and wheels"), { kind: "f", src: "m/b-sh_film.mp4", poster: "m/b-sh_film.jpg", w: 1280, h: 720, cap: "Small Hours, a short film with Rain, Moon and Hush" }],
     note: "Luna is a study of Paul Caggegi’s character design for CG Cookie."
   }
 ];
@@ -333,7 +321,6 @@ const PIECES = [
   film("animation", "ray-ban-rock-on", "The brand board", "The Ray-Ban campaign’s colours and type, in motion.", "rb-board", "m/rb-board.jpg", "0:20", "board"),
   { ...loop("animation", "fuse-and-juno", "Dr Overthink can’t sleep", "A looping scene from Brightside.", "lair"), src: "m/lair.mp4", poster: "m/lair.webp", img: "m/lair.webp", clip: "m/lair.mp4" },
   { ...loop("animation", "fuse-and-juno", "The race", "Fuse and Bo, wheel to no wheel.", "race"), src: "m/fj-race.mp4", poster: "m/fj-race.webp", img: "m/fj-race.webp", clip: "m/fj-race.mp4" },
-  loop("animation", "let-it-come-back", "Let It Come Back", "A film you scroll through.", "eagle"),
 
   /* 3D: one card for each model */
   turn("small-hours", "The Splendid", "Thinks it knows everything.", "t-splendid"),
@@ -353,7 +340,7 @@ const PIECES = [
   loop("3d", "splodge", "Splodge toys", "Soft animals you can squash and dunk.", "splodge", { img: "m/w-splodge-party.webp" }),
 
   /* websites */
-  ...[["ray-ban-rock-on", "Rock On", "Pick a pair, try them on, make a poster.", "rbsite"], ["interactive-websites", "rind", "Scroll, and the can turns into the next flavour.", "rindturn"], ["house-of-feline", "House of Feline", "A shop run by eight cats.", "feline"], ["stop-whaling", "Stop Whaling", "One long dive, from the surface to the dark.", "whale"], ["splodge", "Splodge", "A toy shop that changes colour.", "splodge"], ["leave-the-sun", "Leave the Sun Behind", "Fly past every planet.", "solar"], ["umbra", "Umbra", "Your cursor is the light.", "umbralight"], ["lagoon", "Lagoon", "Stand still and flamingos land.", "lagoon"], ["let-it-come-back", "Let It Come Back", "Wind a climate film back with your choices.", "eagle"]].map(([of, name, line, card]) => loop("websites", of, name, line, card, { visit: true })),
+  ...[["ray-ban-rock-on", "Rock On", "Pick a pair, try them on, make a poster.", "rbsite"], ["interactive-websites", "rind", "Scroll, and the can turns into the next flavour.", "rindturn"], ["house-of-feline", "House of Feline", "A shop run by eight cats.", "feline"], ["stop-whaling", "Stop Whaling", "One long dive, from the surface to the dark.", "whale"], ["splodge", "Splodge", "A toy shop that changes colour.", "splodge"], ["leave-the-sun", "Leave the Sun Behind", "Fly past every planet.", "solar"], ["umbra", "Umbra", "Your cursor is the light.", "umbralight"], ["lagoon", "Lagoon", "Stand still and flamingos land.", "lagoon"]].map(([of, name, line, card]) => loop("websites", of, name, line, card, { visit: true })),
 
   /* brand identity */
   look("brand", "ray-ban-rock-on", "Rock On posters", "One idea, every colour.", [["m/posterwall.jpg", "The poster wall"], ["m/rb-loud.jpg", "Loud, since 1952"], ["m/rb-look.jpg", "Made you look"], ["m/rb-pink.jpg", "Never hide"], ["m/rb-mock-wall.webp", "Out on the street"]]),
@@ -364,9 +351,6 @@ const PIECES = [
   look("brand", "splodge", "Splodge", "A toy brand with seven soft faces.", [["m/w-splodge-party.webp", "The whole cast"], ["m/w-splodge-pink.webp", "The page takes the colour of the bucket"]]),
 
   /* slide decks */
-  look("decks", "ray-ban-rock-on", "Rock On poster deck", "Fourteen slides, all live text in PowerPoint.", Array.from({ length: 14 }, (_, k) => [`m/d-poster-${String(k + 1).padStart(2, "0")}.webp`, `Slide ${k + 1} of 14`]), "g/deckposters.webp"),
-  look("decks", "ray-ban-rock-on", "Rock On billboard deck", "Six wide slides, ready to edit.", Array.from({ length: 6 }, (_, k) => [`m/d-board-${k + 1}.webp`, `Slide ${k + 1} of 6`]), "g/deckboards.webp"),
-  look("decks", "house-of-feline", "House of Feline range deck", "Nine slides: the full range, then a slide per cat.", Array.from({ length: 9 }, (_, k) => [`m/d-tins-${k + 1}.webp`, `Slide ${k + 1} of 9`]), "g/decktins.webp"),
 
   /* eLearning */
   loop("elearning", "inclusive-practice-at-work", "Inclusive Practice at Work", "A 12-minute course.", "inclusive", { visit: true }),
@@ -379,10 +363,6 @@ const PIECES = [
   act("what-you-walk-past", "The last call", "A question you walk your answer to.", "elf-call"),
   look("elearning", "elearning-factory", "Choose who goes with you", "Every course starts by picking a character.", [["m/what-you-walk-past-characters.jpg", "What You Walk Past"], ["m/inclusive-practice-at-work-characters.jpg", "Inclusive Practice at Work"], ["m/before-the-meeting-characters.jpg", "Before the Meeting"], ["m/when-it-isnt-small-characters.jpg", "When It Isn’t Small"]]),
 
-  /* AI tools */
-  loop("ai", "elearning-factory", "The course line", "A script goes in and a narrated course comes out.", "factory"),
-  loop("ai", "let-it-come-back", "Footage made with AI", "Forest, fog and open sea.", "eagle"),
-  look("ai", "house-of-feline", "The divas", "Eight cats, dressed with the help of AI.", [["hof/a/cast.webp", "The cast"], ["hof/img/group.webp", "Big Loretta and Roxy Yowl"]], "hof/img/group.webp"),
 
 ].filter(p => WORK.some(w => w.id === p.of));
 

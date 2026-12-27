@@ -21,11 +21,10 @@ const ON = k => k.startsWith("p-") ? byId[k.slice(2)].hero[1] : k === "pair" ? c
 const BLURB = {
   brand: "One clear idea, then the type, colour and packaging that carry it.",
   elearning: "Four short courses, and the activities inside them.",
-  decks: "Slides that make one point each, and stay editable in PowerPoint.",
+  decks: "Slides that make one point each.",
   websites: "Scrolling stories, 3D product pages and campaign sites.",
   animation: "Every film in one place. Press play and watch it here.",
-  "3d": "Characters, products and props, one card for each model.",
-  ai: "Projects where AI did part of the work."
+  "3d": "Characters, products and props, one card for each model."
 };
 byId["the-factory-itself"] = byId["elearning-factory"];   /* old links */
 byId["house-of-feline-film"] = byId["house-of-feline"];
@@ -69,7 +68,8 @@ $("#f-types").innerHTML = TYPES.map(t => `<li><a href="#type-${t.id}">${t.name}<
 
 const PLAY = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>';
 $("#grid").innerHTML = WORK.map((p, n) => `<li data-id="${p.id}"><a href="${link(p)}"><span class="pic" data-clip="g/${p.card.file}.mp4"><img src="g/${p.card.file}.webp" alt="" width="1280" height="720" ${n < 2 ? "" : 'loading="lazy"'} decoding="async"><i class="kind" title="${typeName[p.card.icon]}">${svg(p.card.icon)}</i></span><b>${p.name}</b><small><strong>${p.card.skill}.</strong> ${p.tag}</small></a></li>`).join("")
-  + PIECES.map((p, n) => `<li class="piece" data-t="${p.type}" hidden><button type="button" class="open" data-n="${n}" aria-label="${p.say}: ${p.name}"><span class="pic" ${p.clip ? `data-clip="${p.clip}"` : ""}><img src="${p.img}" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="go">${p.say === "Play" ? PLAY : ""}${p.say}${p.time ? ` <em>${p.time}</em>` : ""}</span></span></button><b>${p.name}</b><small>${p.line}</small><a class="more" href="${link(byId[p.of])}" aria-label="View full project: ${byId[p.of].name}">View full project</a></li>`).join("");
+  + PIECES.map((p, n) => `<li class="piece" data-t="${p.type}" hidden><button type="button" class="open" data-n="${n}" aria-label="${p.say}: ${p.name}"><span class="pic" ${p.clip ? `data-clip="${p.clip}"` : ""}><img src="${p.img}" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="go">${p.say === "Play" ? PLAY : ""}${p.say}${p.time ? ` <em>${p.time}</em>` : ""}</span></span></button><b>${p.name}</b><small>${p.line}</small><a class="more" href="${link(byId[p.of])}" aria-label="View full project: ${byId[p.of].name}">View full project</a></li>`).join("")
+  + `<li class="soon piece" data-t="decks" hidden><p>Work coming soon</p></li>`;
 $("#grid").addEventListener("click", e => { const b = e.target.closest(".open"); if (b) openPiece(PIECES[b.dataset.n], b); });
 startClips($("#grid"));
 
@@ -126,6 +126,7 @@ function renderCase(p, prev, next) {
         ${p.parts.map(([h, t]) => `<div><h2>${h}</h2><p>${t}</p></div>`).join("")}
         <div><h2>Made with</h2><p>${p.tools.join(", ")}</p></div>
       </div>
+      ${(p.gallery || []).map(([h, list]) => `<section class="shots"><h2>${h}</h2><ul>${list.map(([f, still, name]) => `<li><video data-auto src="${f}.mp4" poster="${f}.${still}" muted loop playsinline preload="none" aria-label="${name}"></video><b>${name}</b></li>`).join("")}</ul></section>`).join("")}
       ${(p.media || []).map((x, k, all) => `<figure class="${k === all.length - 1 && k % 2 === 0 ? "last" : ""}"><div class="pic ${x.w / x.h < 1.5 ? "sq" : ""}">${mediaTag(x)}</div><figcaption>${x.cap}</figcaption></figure>`).join("")}
       ${visit ? `<div class="again">${visit}</div>` : ""}
       ${p.note ? `<p class="note">${p.note}</p>` : ""}
