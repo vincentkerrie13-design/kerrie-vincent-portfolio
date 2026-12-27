@@ -112,7 +112,7 @@ function startRouter({ renderCase, onHome, onType, go, swap = f => f() }) {
       else if (first !== true) jump(0);
     }
     $$("[data-nav]").forEach(a => {
-      const on = a.getAttribute("href") === "#" + (h || "home") || (a.dataset.nav === "work" && (!!p || h.startsWith("type-")));
+      const on = a.getAttribute("href") === "#" + (h || "home") || (a.dataset.nav === "work" && (!h || h === "home" || !!p || h.startsWith("type-")));
       on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
     });
   }
