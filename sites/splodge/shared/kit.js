@@ -112,8 +112,8 @@ export function start() {
   form(); return smooth();
 }
 
-/** Keeps frame time in hand: drops resolution on slow machines. */
+/** Keeps frame time in hand. The picture stays sharp: only a little resolution goes, then shadows refresh less often. */
 export function pacer(apply, max) {
-  let dpr = Math.min(devicePixelRatio || 1, max), acc = 0, n = 0; apply(dpr);
-  return (dt) => { acc += dt; if (++n < 50) return; const ms = acc / n * 1000; acc = n = 0; if (ms > 24 && dpr > .7) { dpr = Math.max(.7, dpr * .82); apply(dpr); } };
+  let dpr = Math.min(devicePixelRatio || 1, max), acc = 0, n = -90; const floor = Math.min(dpr, 1.6); apply(dpr, false);
+  return (dt) => { if (++n < 1) return; acc += dt; if (n < 50) return; const ms = acc / n * 1000; acc = n = 0; if (ms > 24) { if (dpr > floor) dpr = Math.max(floor, dpr * .85); apply(dpr, dpr <= floor); } };
 }

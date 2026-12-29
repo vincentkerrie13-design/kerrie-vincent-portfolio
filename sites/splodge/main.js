@@ -59,8 +59,10 @@ const phone = () => innerWidth < 760, slim = () => innerWidth <= 1000, cv = $('#
 let ren, scene, cam, bucket, toy, test, feel, plate, pals = [], drops, strand, live = false, stage = 'hero';
 const CAST = ['Capybara', 'Axolotl', 'Highland cow', 'Frog', 'Duck', 'Dumpling', 'Cloud']; let who = 0;
 const S = { y: .62, x: 0, tilt: 0, spin: 0, ty: .62, tt: 0, held: false, wet: false, sc: 1, wave: 0 };
+// on a phone the toy sits in the gap the layout leaves for it
+const heroY = () => { const g = $('#grab').getBoundingClientRect(), t = $('#top').getBoundingClientRect().top; return (g.top - t + g.height * .60) / cv.clientHeight - .5; };
 const eye = {}, VIEW = {
-  hero: () => phone() ? { px: 0, py: 4.2, pz: 15.6, ay: .3, sx: .02, sy: innerHeight < 740 ? .17 : .10 } : { px: 0, py: 2.7, pz: 10.4, ay: .5, sx: .255, sy: -.03 },
+  hero: () => phone() ? { px: 0, py: 4.2, pz: 15.6, ay: .3, sx: .02, sy: heroY() } : { px: 0, py: 2.7, pz: 10.4, ay: .5, sx: .255, sy: -.03 },
   test: () => phone() ? { px: 0, py: 2.4, pz: 14.5, ay: .7, sx: 0, sy: innerHeight < 740 ? -.20 : -.17 } : { px: 0, py: 1.9, pz: innerWidth < 1000 ? 13 : 8.6, ay: .85, sx: .25, sy: .02 },
   mood: () => phone() ? { px: 0, py: 2.0, pz: 12.5, ay: .7, sx: 0, sy: -.20 } : { px: 0, py: 1.7, pz: innerWidth < 1000 ? 11.5 : 7.3, ay: .75, sx: .25, sy: .02 },
   contact: () => slim() ? { px: 0, py: 1.6, pz: phone() ? 13 : 11, ay: .6, sx: 0, sy: innerHeight < 740 ? .12 : .05 } : { px: 0, py: 1.6, pz: 9.6, ay: .7, sx: -.20, sy: .19 },
@@ -71,11 +73,11 @@ async function init() {
   scene = new THREE.Scene(); cam = new THREE.PerspectiveCamera(30, 1, .1, 50); scene.environment = await loadEnv(ren, 'studio'); scene.environmentIntensity = .55; scene.environmentRotation.y = 1.2;
   const key = new THREE.DirectionalLight('#fff6e8', 2.3); key.position.set(-3.5, 6, 4.2); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 1, far: 16 }); key.shadow.radius = 6; key.shadow.bias = -.0008; key.shadow.normalBias = .03; scene.add(key, new THREE.HemisphereLight('#ffffff', '#ffd6ee', 1.15));
   bucket = new Bucket(DARK); scene.add(bucket.group, bucket.floor); fill(can);
-  toy = new Toy().build(CAST[0]); test = new Toy().build('Dumpling'); feel = new Toy().build(mood.toy); scene.add(toy.group, test.group, feel.group);
+  toy = new Toy().build(CAST[0]); ren.localClippingEnabled = true; toy.mat.clippingPlanes = [new THREE.Plane(new THREE.Vector3(0, 1, 0), 99)]; test = new Toy().build('Dumpling'); feel = new Toy().build(mood.toy); scene.add(toy.group, test.group, feel.group);
   // the press: a clear lid, so you can watch the face get flatter
   plate = new THREE.Group(); const disc = new THREE.Mesh(new THREE.CylinderGeometry(1.75, 1.75, .16, 96), new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: .12, clearcoat: 1, transparent: true, opacity: .42 })), rod = new THREE.Mesh(new THREE.CylinderGeometry(.2, .2, 6, 40), new THREE.MeshPhysicalMaterial({ color: '#25104a', roughness: .3, clearcoat: 1 })), cap = new THREE.Mesh(new THREE.CylinderGeometry(.46, .46, .22, 48), rod.material); disc.position.y = .08; rod.position.y = 3.2; cap.position.y = .27; disc.castShadow = rod.castShadow = true; plate.add(disc, rod, cap); scene.add(plate);
   const lathe = Array.from({ length: 21 }, (_, i) => { const t = i / 20; return new THREE.Vector2(.18 + .82 * Math.pow(Math.abs(t - .45) / .55, 2.2), t); }); strand = new THREE.Mesh(new THREE.LatheGeometry(lathe, 24), bucket.mat); strand.visible = false; scene.add(strand);
-  drops = { m: new THREE.InstancedMesh(new THREE.SphereGeometry(1, 14, 10), new THREE.MeshPhysicalMaterial({ roughness: .22, clearcoat: 1 }), 130), i: 0, a: Array.from({ length: 130 }, () => ({ p: new THREE.Vector3(0, -9, 0), v: new THREE.Vector3(), s: 0 })) }; drops.a.forEach((_, i) => drops.m.setColorAt(i, new THREE.Color(G[can][0]))); drops.m.castShadow = true; drops.m.frustumCulled = false; scene.add(drops.m);
+  drops = { m: new THREE.InstancedMesh(new THREE.SphereGeometry(1, 22, 16), new THREE.MeshPhysicalMaterial({ roughness: .22, clearcoat: 1 }), 130), i: 0, a: Array.from({ length: 130 }, () => ({ p: new THREE.Vector3(0, -9, 0), v: new THREE.Vector3(), s: 0 })) }; drops.a.forEach((_, i) => drops.m.setColorAt(i, new THREE.Color(G[can][0]))); drops.m.castShadow = true; drops.m.frustumCulled = false; scene.add(drops.m);
   pals = ['Frog', 'Highland cow'].map((n) => { const p = new Toy().build(n); scene.add(p.group); return p; });
   Object.assign(eye, VIEW.hero()); live = true;
 }
@@ -89,11 +91,11 @@ let dripping = 0, prevY = .62, squashes = 0;
 function dipped() { // out it comes, and the page takes the colour
   theme = can; const at = screen(S.x, .1, 0); show(zone, at); if (!RM) shake(at[0], at[1], 1); dripping = 1.6; toy.kick(-2.4);
   const list = toy.dips.map((d) => d.name.toLowerCase()); say(list.length > 1 ? `A ${nice()} in ${list.slice(0, -1).join(', ')} and ${list.at(-1)}. Very fancy.` : `One ${list[0]} ${nice()}. Try another colour on top.`);
-  $('#mine').textContent = `Your ${list.join(' and ')} ${nice()} says hello. Worried about a squishy you already have at home? Tell us what’s on the label and we’ll help you check it.`;
+  $('#hello').textContent = `Your ${list.join(' and ')} ${nice()} says hello.`; $('#hello').hidden = false;
 }
 const CHEER = ['Boing', 'Again', 'It likes that', 'Flat as a pancake', 'And back it comes'];
 function let_go(x, y) { toy.want = 0; toy.press = 0; if (!RM) { toy.kick(-3.2); shake(x ?? innerWidth * .7, y ?? innerHeight * .5, .55); } say(CHEER[squashes++ % CHEER.length]); }
-function dunk() { if (!live || S.auto) return; S.held = false; S.auto = gsap.timeline({ onComplete: () => { S.auto = null; } }).to(S, { ty: 1.15, tt: (Math.random() - .5) * .8, duration: .35, ease: 'power2.out' }).to(S, { ty: -.94, duration: .42, ease: 'power3.in' }).to(S, { ty: -.96, duration: .35 }).to(S, { ty: .95, duration: .7, ease: 'power2.inOut' }).to(S, { ty: .62, tt: 0, duration: .9, ease: 'elastic.out(1,.6)' }); if (RM) S.auto.timeScale(2); }
+function dunk() { if (!live || S.auto) return; S.held = false; S.auto = gsap.timeline({ onComplete: () => { S.auto = null; } }).to(S, { ty: 1.15, tt: (Math.random() - .5) * .5, duration: .35, ease: 'power2.out' }).to(S, { ty: -.94, duration: .42, ease: 'power3.in' }).to(S, { ty: -.96, duration: .35 }).to(S, { ty: .95, duration: .7, ease: 'power2.inOut' }).to(S, { ty: .62, tt: 0, duration: .9, ease: 'elastic.out(1,.6)' }); if (RM) S.auto.timeScale(2); }
 $('#dunk').onclick = dunk; $('#cans').onclick = (e) => { const b = e.target.closest('[data-can]'); if (b && live) fill(b.dataset.can); };
 // squash with a hold, a tap or the keyboard
 const sb = $('#squash'); let holding = 0, leaving = false;
@@ -108,7 +110,7 @@ for (const n of ['pointerup', 'pointercancel']) grab.addEventListener(n, (e) => 
 
 /* ---------- feelings ---------- */
 let mt = 0, hop = 0;
-function setMood(i, first) { mood = data.moods[i]; mt = 0; hop = 0; $$('#feel button').forEach((b, n) => b.setAttribute('aria-pressed', n === i)); $('#m-title').textContent = mood.title; $('#m-text').textContent = mood.text; const p = data.products.find((x) => x.id === mood.product), b = $('#m-add'); b.dataset.add = p.id; delete b.dataset.t; b.textContent = `Add the ${p.title.toLowerCase()}, ${cost(p)}`; $('#breath').textContent = ''; if (first || !live) return; feel.build(mood.toy); feel.sq = .5; feel.kick(-6); const f = $(`#feel [data-mood="${i}"]`).getBoundingClientRect(); show('c', [f.left + f.width / 2, f.top + f.height / 2]); }
+function setMood(i, first) { mood = data.moods[i]; mt = 0; hop = 0; $$('#feel button').forEach((b, n) => b.setAttribute('aria-pressed', n === i)); $('#m-title').textContent = mood.title; $('#m-text').textContent = mood.text; const p = data.products.find((x) => x.id === mood.product), b = $('#m-add'); b.dataset.add = p.id; delete b.dataset.t; b.textContent = `Add to basket, ${cost(p)}`; b.setAttribute('aria-label', `Add the ${p.title.toLowerCase()} to basket, ${cost(p)}`); $('#breath').textContent = ''; if (first || !live) return; feel.build(mood.toy); feel.sq = .5; feel.kick(-6); const f = $(`#feel [data-mood="${i}"]`).getBoundingClientRect(); show('c', [f.left + f.width / 2, f.top + f.height / 2]); }
 $('#feel').onclick = (e) => { const b = e.target.closest('[data-mood]'); if (b) setMood(+b.dataset.mood); }; setMood(0, true);
 /** Every feeling moves the toy its own way. */
 function moody(dt) {
@@ -126,7 +128,7 @@ let tested = 0, popped = false;
 function step(dt, t) {
   const v = VIEW[stage](), k = stage === step.was ? 1 - Math.exp(-3.6 * dt) : 1; step.was = stage; for (const a in v) eye[a] += (v[a] - (eye[a] ?? v[a])) * k;
   const hero = stage === 'hero', vy = (S.y - prevY) / Math.max(dt, .001);
-  bucket.group.visible = hero; toy.group.visible = hero || stage === 'contact'; test.group.visible = plate.visible = stage === 'test'; feel.group.visible = stage === 'mood'; pals.forEach((p) => { p.group.visible = stage === 'contact' && !slim(); }); drops.m.visible = hero; bucket.floor.position.y = hero ? -1.25 : 0; strand.visible = false;
+  bucket.group.visible = hero; toy.group.visible = hero || stage === 'contact'; test.group.visible = plate.visible = stage === 'test'; feel.group.visible = stage === 'mood'; pals.forEach((p) => { p.group.visible = stage === 'contact' && !slim(); }); drops.m.visible = hero; bucket.floor.position.y = hero ? -1.25 : 0; strand.visible = false; toy.mat.clippingPlanes[0].constant = hero ? .15 : 99;
   if (hero) {
     S.y += (S.ty - S.y) * Math.min(1, dt * 16); S.tilt += (S.tt - S.tilt) * Math.min(1, dt * 10); const nowv = (S.y - prevY) / Math.max(dt, .001);
     if (!RM && !holding && !toy.press) toy.want = clamp(-nowv * .035, -.24, .2); const idle = !S.held && !S.auto && !RM ? Math.sin(t * 1.4) * .05 : 0, g = toy.group;
@@ -147,7 +149,8 @@ function step(dt, t) {
   } else if (stage === 'mood') { moody(dt); feel.step(dt, RM); }
   else { const g = toy.group; toy.want = 0; if (!RM && t % 3.2 < dt) toy.kick(4.5); toy.step(dt, RM); g.position.set(0, 0, 0); g.rotation.set(0, RM ? -.2 : Math.sin(t * .7) * .4, 0); g.scale.setScalar(slim() ? 1.1 : 1); pals.forEach((p, i) => { if (!RM && (t + 1 + i) % 3.2 < dt) p.kick(4.5); p.step(dt, RM); p.group.position.set(i ? 1.75 : -1.75, 0, -.7); p.group.rotation.y = (i ? -.4 : .4) + (RM ? 0 : Math.sin(t * .7 + i) * .15); p.group.scale.setScalar(.82); }); }
 }
-function render() { cam.position.set(eye.px, eye.py, eye.pz); cam.lookAt(0, eye.ay, 0); cam.setViewOffset(innerWidth, cv.clientHeight, -eye.sx * innerWidth, -eye.sy * cv.clientHeight, innerWidth, cv.clientHeight); ren.render(scene, cam); }
+let odd = 0;
+function render() { if (!ren.shadowMap.autoUpdate) ren.shadowMap.needsUpdate = (odd ^= 1) === 0; cam.position.set(eye.px, eye.py, eye.pz); cam.lookAt(0, eye.ay, 0); cam.setViewOffset(innerWidth, cv.clientHeight, -eye.sx * innerWidth, -eye.sy * cv.clientHeight, innerWidth, cv.clientHeight); ren.render(scene, cam); }
 
 /* ---------- scroll ---------- */
 // on a phone the words go first, so the press has the screen to itself
@@ -171,7 +174,7 @@ function ripple(dt) { const r = $('.wave').getBoundingClientRect(); vel += (scro
 async function boot() {
   let dpr = 1; const size = () => { back.resize(); if (!ren) return; const h = cv.clientHeight; if (size.w === innerWidth && size.h === h && size.d === dpr) return; size.w = innerWidth; size.h = h; size.d = dpr; ren.setPixelRatio(dpr); ren.setSize(innerWidth, h, false); cam.aspect = innerWidth / h; cam.updateProjectionMatrix(); };
   try { await init(); } catch (e) { console.error(e); cv.hidden = true; $('.bench').hidden = true; $('#grab').hidden = true; }
-  const pace = live ? pacer((d) => { dpr = d; size(); }, TOUCH ? 1.75 : 2) : () => {}; addEventListener('resize', size);
+  const pace = live ? pacer((d, light) => { dpr = d; if (light) ren.shadowMap.autoUpdate = false; size(); }, TOUCH ? 2.5 : 2) : () => {}; addEventListener('resize', size);
   await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 2500))]); letters(); scrolls(); ripple(0);
   // the canvas belongs to whichever of its four sections fills most of the screen, and travels with it
   const homes = { hero: $('#top'), test: $('.hold'), mood: $('#moods'), contact: $('#contact') };
@@ -182,7 +185,10 @@ async function boot() {
   gsap.ticker.add((_, ms) => { if (window.__hold) return; const dt = Math.min(.05, ms / 1000); frame(dt); slide(); if (was) pace(dt); });
   window.__t = { step: (n) => { for (let i = 0; i < n; i++) frame(1 / 60, i === n - 1); slide(); }, S, dunk, get toy() { return toy; }, feel: () => feel, test: () => test, setMood, back, fill, jelly }; window.__ready = 1;
   const l = $('#load'); if (RM) { l.remove(); return; }
-  gsap.timeline({ onComplete: () => l.remove() }).to('#load p', { scaleY: .35, scaleX: 1.35, duration: .28, transformOrigin: '50% 100%' }).to('#load p', { y: -innerHeight, scaleY: 1.5, scaleX: .8, duration: .45, ease: 'power2.in' }).to(l, { clipPath: 'circle(0% at 70% 60%)', duration: .7, ease: 'power3.inOut' }, '-=.2').add(() => { jelly[0]?.c.forEach((c, i) => setTimeout(() => { c.v = 9; }, i * 24)); if (live) { toy.kick(7); splash(26, .5, .9); bucket.poke(0, 0, .5, -.3); } }, '-=.45');
+  // the opening: colour rises through the name, the name gets squashed, and it all goes splodge
+  const pour = $('#load .pour'), f = { y: 108, a: 9 }, wavy = () => { let d = ''; for (let i = 0; i <= 24; i++) d += `${(i / 24 * 110 - 5).toFixed(1)}% ${(f.y + Math.sin(i * .62 + performance.now() / 130) * f.a).toFixed(1)}%,`; pour.style.clipPath = `polygon(${d}105% 130%,-5% 130%)`; };
+  gsap.timeline({ onComplete: () => l.remove() }).to(f, { y: -14, duration: 1.15, ease: 'power1.inOut', onUpdate: wavy }).to(f, { a: 0, duration: 1.15, ease: 'power2.in' }, '<')
+    .to('#load p', { scaleY: .35, scaleX: 1.3, duration: .26, ease: 'power2.in', transformOrigin: '50% 100%' }).to('#load p', { y: -innerHeight, scaleY: 1.5, scaleX: .8, duration: .45, ease: 'power2.in' }).to(l, { clipPath: 'circle(0% at 70% 60%)', duration: .7, ease: 'power3.inOut' }, '-=.2').add(() => { jelly[0]?.c.forEach((c, i) => setTimeout(() => { c.v = 9; }, i * 24)); if (live) { toy.kick(7); splash(26, .5, .9); bucket.poke(0, 0, .5, -.3); } }, '-=.45');
   l.style.clipPath = 'circle(150% at 70% 60%)';
 }
 boot();

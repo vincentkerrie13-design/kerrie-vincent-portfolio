@@ -2,7 +2,7 @@
 const TAU = 6.28318;
 export class Backdrop {
   constructor(canvas, col) { this.c = canvas; this.g = canvas.getContext('2d'); this.base = col; this.q = []; this.resize(); }
-  resize() { const w = innerWidth, h = this.c.clientHeight; if (w === this.w && h === this.h) return; this.w = this.c.width = w; this.h = this.c.height = h; this.draw(); }
+  resize() { const w = innerWidth, h = this.c.clientHeight, d = Math.min(2, devicePixelRatio || 1); if (w === this.w && h === this.h && d === this.d) return; this.w = w; this.h = h; this.d = d; this.c.width = w * d; this.c.height = h * d; this.g.setTransform(d, 0, 0, d, 0, 0); this.draw(); }
   to(col, from) { const top = this.q.at(-1)?.col || this.base; if (col === top) return; const n = Math.ceil(this.w / 90) + 1; this.q.push({ col, from, t: 0, len: from ? 1.0 : 1.15, s: Array.from({ length: n }, () => Math.random()), a: Array.from({ length: 7 }, () => Math.random() * TAU) }); if (this.q.length > 3) { this.base = this.q.shift().col; } }
   set(col) { this.base = col; this.q = []; this.draw(); }
   step(dt) { if (!this.q.length) return false; for (const q of this.q) q.t += dt / q.len; while (this.q.length && this.q[0].t >= 1) this.base = this.q.shift().col; this.draw(); return true; }
