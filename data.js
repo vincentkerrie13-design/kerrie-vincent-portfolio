@@ -318,7 +318,7 @@ const PIECES = [
   film("animation", "small-hours", "Small Hours", "The first film with Rain, Moon and Hush.", "small-hours-film", "m/small-hours-film.jpg", "0:24", "smallhours"),
   film("animation", "fallow-180", "Fallow 180", "A tractor at work in the harvest.", "fallow-harvest", "m/fallow-harvest.jpg", "0:10", "harvest"),
   film("animation", "umbra", "Umbra", "The launch film for black earbuds.", "umbra", "m/umbra.jpg", "0:08", "umbrafilm"),
-  film("animation", "ray-ban-rock-on", "The brand board", "The Ray-Ban campaign’s colours and type, in motion.", "rb-board", "m/rb-board.jpg", "0:20", "board"),
+  film("animation", "ray-ban-rock-on", "The brand board", "The Ray-Ban campaign’s colours and type, in motion.", "rb-board", "m/rb-board.jpg", "0:21", "board"),
   { ...loop("animation", "fuse-and-juno", "Dr Overthink can’t sleep", "A looping scene from Brightside.", "lair"), src: "m/lair.mp4", poster: "m/lair.webp", img: "m/lair.webp", clip: "m/lair.mp4" },
   { ...loop("animation", "fuse-and-juno", "The race", "Fuse and Bo, wheel to no wheel.", "race"), src: "m/fj-race.mp4", poster: "m/fj-race.webp", img: "m/fj-race.webp", clip: "m/fj-race.mp4" },
 
