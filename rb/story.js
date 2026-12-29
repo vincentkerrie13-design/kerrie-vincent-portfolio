@@ -19,7 +19,7 @@ export function openStory(el, p, prev, next, { link }) {
   el.innerHTML = `<div class="story-page">
   <section class="rb-top" data-ground="brand">
     <canvas class="live" aria-hidden="true"></canvas>
-    <div class="g words"><div><h1 tabindex="-1">${p.name}</h1><p>${p.desc}</p>${visitTag(p.links[0])}</div></div>
+    <div class="g words"><div><h1 tabindex="-1">${p.name}</h1><p>${p.desc}</p>${usedTag(p.tools)}${visitTag(p.links[0])}</div></div>
     <div class="hint"><p aria-live="polite"><span></span></p></div>
     <div class="g stage"><div class="spot"><img src="rb/rb-cut-red.webp" alt="A pair of red Wayfarers" draggable="false"></div></div>
     <div class="g do"><button type="button" class="btn try" hidden>Try them on</button></div>
@@ -55,7 +55,7 @@ export function openStory(el, p, prev, next, { link }) {
 
   <section class="s-phones" data-ground="3d"><div class="g"><h2>${d.phonesH}</h2></div><div class="phones" aria-hidden="true">${d.phones.map(k => `<div class="phone">${canvas(k)}</div>`).join("")}</div></section>
 
-  <div class="body g end" data-ground="paper">${row(d.last)}${p.note ? `<p class="note">${p.note}</p>` : ""}</div>
+  <div class="body g end" data-ground="paper">${row(d.last)}<div class="again">${visitTag(p.links[0])}</div>${p.note ? `<p class="note">${p.note}</p>` : ""}</div>
   <nav class="turn g" aria-label="More projects" data-ground="p-${next.id}" style="--c:${next.hero[0]};--on:${next.hero[1]}"><a href="#work"><span>Back to</span>All work</a><a href="${link(prev)}"><span>Previous</span>${prev.name}</a><a href="${link(next)}"><span>Next</span>${next.name}</a></nav></div>`;
 
   const q = s => el.querySelector(s), qa = s => [...el.querySelectorAll(s)], on = (n, t, f, o) => n.addEventListener(t, f, { signal: ac.signal, ...o }), wake = () => { if (st) st.dirty = true; };

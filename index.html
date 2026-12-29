@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-GB" data-sites data-title="Kerrie Vincent, designer">
+<html lang="en-GB" data-sites class="splashing" data-title="Kerrie Vincent, designer">
 <head>
 <meta charset="utf-8">
 <title>Kerrie Vincent, designer</title>
@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="motion.css">
 </head>
 <body>
+<div id="splash" aria-hidden="true"><p><b class="sp-name"><span>Vincent</span></b><i class="sp-shape"></i><b class="sp-name"><span>Vincent</span></b></p></div>
 <a class="skip" href="#work">Skip to the work</a>
 <header class="g">
   <a class="mark" href="#home">Vincent &amp; Vincent</a>
@@ -27,6 +28,7 @@
 <main>
   <div id="home">
     <section class="hero g" id="top" data-ground="paper">
+      <div id="ink" aria-hidden="true"></div>
       <h1>Designed <br class="slim">with the <br class="wide">speed <br class="slim">of thought</h1>
       <div class="pills" id="pick" role="group" aria-label="Show one type of work"></div>
     </section>
@@ -76,9 +78,11 @@
 <script src="data.js"></script>
 <script src="core.js"></script>
 <script src="icons.js"></script>
+<script src="tools.js"></script>
 <script src="lenis.min.js"></script>
 <script src="lib/gsap.min.js"></script>
 <script src="lib/ScrollTrigger.min.js"></script>
+<script src="splash.js"></script>
 <script type="module" src="app.js"></script>
 <script src="cv.js"></script>
 </body>

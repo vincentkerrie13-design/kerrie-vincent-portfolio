@@ -35,7 +35,7 @@ function watchVideos(root = document) {
   $$("video[data-auto]", root).forEach(v => { if (!v.dataset.w) { v.dataset.w = 1; seen.observe(v); } });
 }
 function setPaused(p) {
-  paused = p;
+  paused = p; dispatchEvent(new Event("paused"));
   $$("[data-pause]").forEach(b => { b.textContent = p ? "Play films" : "Pause films"; });
   $$("video[data-auto]").forEach(sync);
   if (p) playClip(null);

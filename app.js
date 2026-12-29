@@ -9,6 +9,9 @@ import * as motion from "./motion.js";
 import * as factory from "./story-elearning.js";
 import * as feline from "./hof/story.js";
 import * as bright from "./bright/story.js";
+import { STEP, animate } from "./how-icons.js";
+import { swirl } from "./swirl.js";
+import "./roll.js";
 /* long case studies: each file knows which project it tells */
 const LONG = [rayban, factory, feline, bright], storyOf = id => LONG.find(s => s.hasStory(id));
 const hasStory = id => !!storyOf(id), closeStory = () => LONG.forEach(s => s.closeStory()), tickStory = dt => LONG.forEach(s => s.tickStory(dt));
@@ -73,13 +76,9 @@ $("#grid").innerHTML = WORK.map((p, n) => `<li data-id="${p.id}"><a href="${link
 $("#grid").addEventListener("click", e => { const b = e.target.closest(".open"); if (b) openPiece(PIECES[b.dataset.n], b); });
 startClips($("#grid"));
 
-/* The three icons are placeholders. When the animated ones are ready, put the files in m/ and add anim: "m/<file>" to the point in data.js. */
-const STEP = [
-  '<circle cx="50" cy="50" r="38"/><path d="M50 28v24l15 10"/>',
-  '<rect x="14" y="52" width="32" height="32" rx="7"/><rect x="54" y="52" width="32" height="32" rx="7"/><rect x="34" y="13" width="32" height="32" rx="7"/>',
-  '<path d="M84 50a34 34 0 1 1-11-25"/><path d="M34 48l14 14 36-38"/>'
-];
+/* The three icons live in how-icons.js. To use a film instead, put it in m/ and add anim: "m/<file>" to the point in data.js. */
 $("#how").insertAdjacentHTML("beforeend", HOW.map(([h, t, anim], k) => `<div class="step"><span class="moving" data-placeholder="${k + 1}">${!anim ? `<svg viewBox="0 0 100 100" aria-hidden="true">${STEP[k]}</svg>` : /\.(mp4|webm)$/.test(anim) ? `<video data-auto src="${anim}" muted loop playsinline aria-hidden="true"></video>` : `<img src="${anim}" alt="">`}</span><h3>${h}</h3><p>${t}</p></div>`).join(""));
+animate($("#how"));
 startForm();
 motion.wordmark($(".wordmark"), "Vincent & Vincent");
 
@@ -111,13 +110,15 @@ document.addEventListener("click", e => { const b = e.target.closest(".pills but
 
 function renderCase(p, prev, next) {
   picked.add(p.types[0]);
+  /* on a project page the hovers use that project's own colours */
+  root.style.setProperty("--hv", `var(--p-${p.id})`); root.style.setProperty("--hv-on", ON(`p-${p.id}`));
   $("#case").classList.toggle("long", hasStory(p.id));
   if (hasStory(p.id)) { openStory($("#case"), p, prev, next, { link, tint: () => { head.dataset.now = ""; tint(); } }); stack(); motion.story($("#case")); return; }
   closeStory();
   const own = `p-${p.id}`, m = p.film || p.cover, n = `p-${next.id}`, visit = p.links ? p.links.map(l => visitTag(l)).join("") : "";
   $("#case").innerHTML = `
     <div class="top g" data-ground="${own}" style="--c:var(--${own});--on:${ON(own)}">
-      <div><h1 tabindex="-1">${p.name}</h1><p>${p.desc}</p>${visit}</div>
+      <div><h1 tabindex="-1">${p.name}</h1><p>${p.desc}</p>${usedTag(p.tools)}${visit}</div>
     </div>
     <div class="body g" data-ground="paper">
       ${m ? `<div class="big ${m.w / m.h > 1.5 ? "wide" : ""}">${mediaTag(m, { eager: true })}</div>` : ""}
@@ -126,6 +127,7 @@ function renderCase(p, prev, next) {
         ${p.parts.map(([h, t]) => `<div><h2>${h}</h2><p>${t}</p></div>`).join("")}
         <div><h2>Made with</h2><p>${p.tools.join(", ")}</p></div>
       </div>
+      ${p.stages ? `<div class="made-in-stages"></div>` : ""}
       ${(p.gallery || []).map(([h, list]) => `<section class="shots"><h2>${h}</h2><ul>${list.map(([f, still, name]) => `<li><video data-auto src="${f}.mp4" poster="${f}.${still}" muted loop playsinline preload="none" aria-label="${name}"></video><b>${name}</b></li>`).join("")}</ul></section>`).join("")}
       ${(p.media || []).map((x, k, all) => `<figure class="${k === all.length - 1 && k % 2 === 0 ? "last" : ""}"><div class="pic ${x.w / x.h < 1.5 ? "sq" : ""}">${mediaTag(x)}</div><figcaption>${x.cap}</figcaption></figure>`).join("")}
       ${visit ? `<div class="again">${visit}</div>` : ""}
@@ -135,6 +137,7 @@ function renderCase(p, prev, next) {
       <a href="#work"><span>Back to</span>All work</a><a href="${link(prev)}"><span>Previous</span>${prev.name}</a><a href="${link(next)}"><span>Next</span>${next.name}</a>
     </nav>`;
   if (p.demo) demo(p.demo, $("#case .live"));
+  if (p.stages) import("./robots/stages.js").then(m => { const box = $("#case .made-in-stages"); if (box) m.stages(box); });
   stack(); motion.project($("#case"));
 }
 
@@ -183,11 +186,12 @@ if (hasGL()) {
   try { pair = clovers($(".stage"), calm.matches); } catch (e) { console.warn(e); }
 }
 if (!pair) document.documentElement.classList.add("flat");
+else swirl($("#ink"), $(".hero"));
 let near = false;
 new IntersectionObserver(es => { near = es.at(-1).isIntersecting; }).observe($("#about"));
 
 /* the introduction plays by itself the first time you reach it, then follows your scrolling */
-const about = $("#about"), says = $(".stage .words");
+const about = $("#about"), next = $("#how"), says = $(".stage .words");
 const lines = motion.lines(says);
 let told = calm.matches;
 if (told) says.classList.add("told");
@@ -205,7 +209,11 @@ function draw(dt) {
   clock += dt;
   if (calm.matches && once > 30) return;
   if (calm.matches) once++;
-  if (near) { const s = intro(about.getBoundingClientRect()); pair?.draw(dt, clock, s); }
+  if (near) {
+    const s = intro(about.getBoundingClientRect()), rise = Math.min(1, Math.max(0, 1 - next.getBoundingClientRect().top / innerHeight));
+    if (!calm.matches) next.style.setProperty("--arc", `${(innerHeight * .13 * (1 - rise * rise)).toFixed(1)}px`);
+    pair?.draw(dt, clock, s, rise);
+  }
 }
 function frame(now) { const dt = Math.min(.1, (now - last) / 1000 || .016); last = now; lenis?.raf(now); if (!window.__manual) { draw(dt); tickStory(Math.min(.05, dt)); } requestAnimationFrame(frame); }
 window.__story = tickStory;
@@ -213,7 +221,7 @@ window.__draw = (n, step = 16) => { for (let i = 0; i < n; i++) draw(step / 1000
 addEventListener("scroll", () => { dock(); tint(); once = 0; }, { passive: true });
 addEventListener("resize", () => { measure(); dock(); tint(); once = 0; });
 
-startRouter({ swap: motion.swap, renderCase, go, onType: t => show(t, view === "home" && !came), onHome(back) { came = back; stack(); watchVideos(); requestAnimationFrame(() => { dock(); tint(); motion.home(); }); } });
+startRouter({ swap: motion.swap, renderCase, go, onType: t => show(t, view === "home" && !came), onHome(back) { came = back; root.style.removeProperty("--hv"); root.style.removeProperty("--hv-on"); stack(); watchVideos(); requestAnimationFrame(() => { dock(); tint(); motion.home(); }); } });
 var came;
 show(type, false);
 dock(); tint(); setPaused(paused);

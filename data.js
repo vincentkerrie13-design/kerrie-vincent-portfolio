@@ -31,7 +31,7 @@ const WORK = [
       ["The film", "The cuts land on the beat and the glasses stand in for letters. Twelve red pairs snap into a ring to make an O."],
       ["The website", "The same pair, live in 3D. Pick a colour, try them on, then type any words with an O and make your own poster."]
     ],
-    tools: ["Blender", "three.js", "GSAP", "PowerPoint", "FFmpeg"],
+    tools: ["Blender", "three.js", "GSAP", "PowerPoint", "FFmpeg", "Claude"],
     links: [["Visit the Rock On website", site("rock-on", "V2mUn8DqpdtsoEGHLXFFBD")]],
     cover: i("posterwall.jpg", 1600, 900, "The poster wall: every colour and every line"),
     film: { kind: "f", src: "m/rockon.mp4", poster: "m/rockon.jpg", w: 1280, h: 720, cap: "Rock On, the campaign film, 50 seconds, with music" },
@@ -56,7 +56,7 @@ const WORK = [
       ["The figures", "They wait until you’re well below the surface. I checked each one and linked it to its source."],
       ["Without the motion", "If someone has animation switched off, they still get the full story as still pictures."]
     ],
-    tools: ["three.js", "WebGL", "JavaScript"],
+    tools: ["three.js", "WebGL", "JavaScript", "Claude"],
     links: [["Visit the Stop Whaling website", site("stop-whaling", "6FbkRAVRo6G4t3RfpFLX6w")]],
     cover: { kind: "v", src: "g/whale.mp4", poster: "g/whale.webp", w: 1280, h: 720, cap: "The dive, from the surface down" },
     media: [i("w-whale-2.webp", 1280, 720, "The deeper you go, the darker it gets"), i("w-whale-7.webp", 1280, 720, "Back at the surface, for the people who added their name")],
@@ -72,7 +72,7 @@ const WORK = [
       ["The cast", "Seven soft characters in 3D, a bucket of paint that splashes, and a shop with filters and a basket."],
       ["For the parents", "They’re the ones paying, so every toy has its own safety passport."]
     ],
-    tools: ["three.js", "GSAP", "JavaScript"],
+    tools: ["three.js", "GSAP", "JavaScript", "Claude"],
     links: [["Visit the Splodge website", site("splodge", "Xz7vYaVNKEJ8N5JqGVa2db")]],
     cover: { kind: "v", src: "g/splodge.mp4", poster: "g/splodge.webp", w: 1280, h: 720, cap: "In it goes, and out it comes pink" },
     media: [i("w-splodge-party.webp", 1280, 720, "The whole cast, ready for a party bag"), i("w-splodge-pink.webp", 1280, 720, "The page takes the colour of the bucket")],
@@ -83,6 +83,7 @@ const WORK = [
     card: { file: "feline", icon: "brand", skill: "Brand, art direction and packaging" },
     tag: "Eight real cats, dressed as the divas they already are.",
     desc: "A cat food brand for people who work for their cats, fronted by eight divas.",
+    tools: ["Figma", "Blender", "Higgsfield", "three.js", "PowerPoint", "Claude"],
     links: [["Visit the House of Feline shop", site("house-of-feline", "ESL2ZeaAZ492hKK7JRxFup")]]   /* the page itself is hof/story.js */
   },
 
@@ -95,20 +96,21 @@ const WORK = [
       ["The story", "Rain, Moon and Hush are old robots that people sent back to the shop. The Splendid is new, shiny and costs £899.99. When a child called Dot can’t sleep, the Splendid makes up an answer and scares them, so it asks the old robots for help."],
       ["The cast", "Rain worries about everything. Moon helps people fall asleep, but always falls asleep first. Hush is very loud, and has a wheelchair built from scrap that gets up the stairs first. The Splendid thinks it knows everything."],
       ["Light does the acting", "Blue means the Splendid is pretending to be perfect. Amber means it has a real feeling. By the end its ring glows in patches of all four robots’ colours."],
-      ["The moral", "Nobody is perfect, and you don’t have to be perfect to be loved. Each robot ends the film with its own lesson: it’s OK to worry, to be tired, to be loud, and not to know."],
-      ["Made of scrap", "The robots’ bodies are headlamps, tape reels, paint tins and a gramophone horn. They move a little unevenly, like stop motion, across twenty-four scenes."]
+      ["The moral", "Nobody is perfect, and you don’t have to be perfect to be loved. Each robot ends the film with its own lesson. Rain learns it’s OK to worry. Moon learns it’s OK to be tired. Hush learns it’s OK to be quiet, and sometimes it’s OK to be loud. The Splendid learns it’s OK not to know."],
+      ["Made of scrap", "The robots’ bodies are headlamps, tape reels, paint tins and a gramophone horn. They move a little unevenly, like stop motion."]
     ],
-    tools: ["Blender"],
+    tools: ["Blender", "Claude"],
     links: [["See the robots in the Blender Library", "#p-blender-library"]],
     cover: { kind: "v", src: "g/splendid.mp4", poster: "g/splendid.webp", w: 1280, h: 720, cap: "Rain, Moon, the Splendid and Hush" },
-    film: { kind: "f", src: "m/splendid.mp4", poster: "m/splendid.webp", w: 1920, h: 1080, subs: "m/splendid.vtt", cap: "Have a Splendid Day, the film, six minutes, with sound" },
+    film: { kind: "f", src: "m/splendid.mp4", poster: "m/splendid.webp", w: 1920, h: 1080, subs: "m/splendid.vtt", cap: "Have a Splendid Day, the film, six and a half minutes, with sound" },
+    stages: true,   /* the torch, drawing table, lens and parts: robots/stages.js */
     media: [
       i("hs-four.webp", 1920, 1080, "The four of them: Rain, Moon, the Splendid and Hush"),
       i("hs-shelf.webp", 1920, 1080, "Rain on the returns shelf. Reason: worries too much"), i("hs-bed.webp", 1920, 1080, "Dot can’t sleep"),
       i("hs-stairs.webp", 1920, 1080, "Hush gets up the stairs first"), i("hs-under.webp", 1920, 1080, "Shall we look together?"),
       v("t-rain", 1280, 720, "Rain, who worries about everything", "webp"), v("t-moon", 1280, 720, "Moon, nearly asleep", "webp"),
-      v("t-hush", 1280, 720, "Hush, who is very, very loud", "webp"), v("t-splendid", 1280, 720, "The Splendid, with a dent, some tape and a bell", "webp"),
-      i("hs-swap.webp", 1920, 1080, "The shop sends a perfect new one. Dot says no"), { kind: "f", src: "m/small-hours-film.mp4", poster: "m/small-hours-film.jpg", w: 1920, h: 1080, cap: "Where they started: Small Hours, a 24-second film of the first three" }
+      v("t-hush", 1280, 720, "Hush, who is very, very loud", "webp"), v("t-splendid", 1280, 720, "The Splendid, who thinks it knows everything", "webp"),
+      { kind: "f", src: "m/small-hours-film.mp4", poster: "m/small-hours-film.jpg", w: 1920, h: 1080, cap: "Where they started: Small Hours, a 24-second film of the first three" }
     ],
     note: "The voices are computer voices. With thanks to CG Loop."
   },
@@ -122,31 +124,14 @@ const WORK = [
       ["Script in, course out", "You hand over a script. You get back an interactive course, ready for any standard learning platform."],
       ["Late changes", "You can change a line at the last minute without going back to a studio. A person signs off every course."]
     ],
-    tools: ["SCORM", "HTML", "JavaScript"],
+    tools: ["SCORM", "HTML", "JavaScript", "Claude"],
     cover: v("elf-card", 960, 720, "The end of the film: your script in, a course out"),
     film: { kind: "f", src: "m/elf-film.mp4", poster: "m/elf-film.jpg", w: 1920, h: 1080, cap: "E-Learning Factory, the product film, 73 seconds, with sound" },
     media: [],
     notes: [
       "184 hours: Chapman Alliance study of 249 organisations, 2010, <a href=\"https://christytuckerlearning.com/time-estimates-for-e-learning-development\" target=\"_blank\" rel=\"noopener\">as reported by Christy Tucker</a>.",
-      "From £6,000 for a 20-minute module, in the film: <a href=\"https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/documents/722137/306354197668392-pricing-document-2026-01-28-1458.pdf\" target=\"_blank\" rel=\"noopener\">one UK supplier’s public price list</a>, January 2026.",
-      "Character faces: <a href=\"https://personas.draftbit.com/\" target=\"_blank\" rel=\"noopener\">Personas by Draftbit</a>, <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>, recoloured. The bodies and the movement are from the courses."
+      "From £6,000 for a 20-minute module, in the film: <a href=\"https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/documents/722137/306354197668392-pricing-document-2026-01-28-1458.pdf\" target=\"_blank\" rel=\"noopener\">one UK supplier’s public price list</a>, January 2026."
     ]
-  },
-  {
-    id: "fallow-180", hero: ["#ffc600", "#111"], name: "Fallow 180", types: ["3d", "animation"],
-    card: { file: "tractor", icon: "3d", skill: "3D modelling and animation" },
-    tag: "A game-ready tractor you can drive in the browser.",
-    desc: "A tractor I designed and modelled for games. The detailed version is in Blender, and a much lighter one runs in a web page, where you can drive it.",
-    parts: [
-      ["The design", "It’s my own design, so there’s no real maker’s badge or shape on it. Fallow is a made-up name."],
-      ["Light enough to drive", "The detailed model has 172,000 triangles. The one for games has 23,566, with two lighter versions for when it’s further away."],
-      ["Moving parts", "All four wheels turn and the front pair steers, each on its own pivot. The files open in Unity, Unreal, Godot and on the web."]
-    ],
-    tools: ["Blender", "three.js", "FFmpeg"],
-    links: [["Drive the tractor in 3D", "https://vincentkerrie13-design.github.io/fallow-180/"]],
-    cover: i("fallow-front.jpg", 1600, 900, "Fallow 180"),
-    film: { kind: "f", src: "m/fallow-harvest.mp4", poster: "m/fallow-harvest.jpg", w: 1920, h: 1080, cap: "At work in the harvest, rendered in Blender" },
-    media: [{ kind: "f", src: "m/fallow-film.mp4", poster: "m/fallow-film.jpg", w: 1920, h: 1080, cap: "A coat of paint for every background" }, i("fallow-front.jpg", 1600, 900, "Red paint, cream roof and wheels"), i("fallow-wheel.jpg", 1600, 900, "The back wheel, with mud worked into the tread"), i("fallow-nose.jpg", 1600, 900, "Front wheels turned"), i("fallow-rear.jpg", 1600, 900, "The hitch at the back")]
   },
   {
     id: "inclusive-practice-at-work", hero: ["#2a56c0", "#fff"], name: "Inclusive Practice at Work", types: ["elearning", "decks"],
@@ -158,8 +143,8 @@ const WORK = [
       ["What’s inside", "Six short scenes and two activities. You pick a character, and they go through it with you."],
       ["The series", "One of four narrated courses that came off the E-Learning Factory. This is the blue one."]
     ],
-    tools: ["Instructional design", "HTML", "JavaScript", "SCORM"],
-    links: [["Take the course", "https://peaceful-beignet-66910b.netlify.app"]],
+    tools: ["Instructional design", "HTML", "JavaScript", "SCORM", "Claude"],
+    links: [["Take the course", "https://vincentkerrie13-design.github.io/inclusive-practice/"]],
     media: [i("inclusive-practice-at-work-characters.jpg", 1600, 900, "Choosing who goes with you")]
   },
   {
@@ -172,8 +157,8 @@ const WORK = [
       ["What’s inside", "Three parts, three activities. You pick a character, and they go through it with you."],
       ["The series", "One of four narrated courses that came off the E-Learning Factory. This is the green one."]
     ],
-    tools: ["Instructional design", "HTML", "JavaScript", "SCORM"],
-    links: [["Take the course", "https://bejewelled-faun-0fe66b.netlify.app"]],
+    tools: ["Instructional design", "HTML", "JavaScript", "SCORM", "Claude"],
+    links: [["Take the course", "https://vincentkerrie13-design.github.io/before-the-meeting/"]],
     media: [i("before-the-meeting-characters.jpg", 1600, 900, "Choosing who goes with you")]
   },
   {
@@ -186,8 +171,8 @@ const WORK = [
       ["What’s inside", "Three parts, three activities. You pick a character, and they go through it with you."],
       ["The series", "One of four narrated courses that came off the E-Learning Factory. This is the purple one."]
     ],
-    tools: ["Instructional design", "HTML", "JavaScript", "SCORM"],
-    links: [["Take the course", "https://teal-duckanoo-2024cc.netlify.app"]],
+    tools: ["Instructional design", "HTML", "JavaScript", "SCORM", "Claude"],
+    links: [["Take the course", "https://vincentkerrie13-design.github.io/when-it-isnt-small/"]],
     media: [i("when-it-isnt-small-characters.jpg", 1600, 900, "Choosing who goes with you")]
   },
   {
@@ -200,9 +185,25 @@ const WORK = [
       ["What’s inside", "Three parts, three activities and a certificate at the end. You pick a character, and they go through it with you."],
       ["The series", "One of four narrated courses that came off the E-Learning Factory. This is the indigo one."]
     ],
-    tools: ["Instructional design", "HTML", "JavaScript", "SCORM"],
-    links: [["Take the course", "https://timely-kulfi-26fcaa.netlify.app"]],
+    tools: ["Instructional design", "HTML", "JavaScript", "SCORM", "Claude"],
+    links: [["Take the course", "https://vincentkerrie13-design.github.io/what-you-walk-past/"]],
     media: [i("what-you-walk-past-characters.jpg", 1600, 900, "Choosing who goes with you")]
+  },
+  {
+    id: "fallow-180", hero: ["#ffc600", "#111"], name: "Fallow 180", types: ["3d", "animation"],
+    card: { file: "tractor", icon: "3d", skill: "3D modelling and animation" },
+    tag: "A game-ready tractor you can drive in the browser.",
+    desc: "A tractor I designed and modelled for games. The detailed version is in Blender, and a much lighter one runs in a web page, where you can drive it.",
+    parts: [
+      ["The design", "It’s my own design, so there’s no real maker’s badge or shape on it. Fallow is a made-up name."],
+      ["Light enough to drive", "The detailed model has 172,000 triangles. The one for games has 23,566, with two lighter versions for when it’s further away."],
+      ["Moving parts", "All four wheels turn and the front pair steers, each on its own pivot. The files open in Unity, Unreal, Godot and on the web."]
+    ],
+    tools: ["Blender", "three.js", "FFmpeg", "Claude"],
+    links: [["Drive the tractor in 3D", "https://vincentkerrie13-design.github.io/fallow-180/"]],
+    cover: i("fallow-front.jpg", 1600, 900, "Fallow 180"),
+    film: { kind: "f", src: "m/fallow-harvest.mp4", poster: "m/fallow-harvest.jpg", w: 1920, h: 1080, cap: "At work in the harvest, rendered in Blender" },
+    media: [{ kind: "f", src: "m/fallow-film.mp4", poster: "m/fallow-film.jpg", w: 1920, h: 1080, cap: "A coat of paint for every background" }, i("fallow-front.jpg", 1600, 900, "Red paint, cream roof and wheels"), i("fallow-wheel.jpg", 1600, 900, "The back wheel, with mud worked into the tread"), i("fallow-nose.jpg", 1600, 900, "Front wheels turned"), i("fallow-rear.jpg", 1600, 900, "The hitch at the back")]
   },
   {
     id: "fuse-and-juno", hero: ["#55C8BD", "#25364B"], name: "Brightside", types: ["3d", "brand", "animation"],
@@ -210,7 +211,7 @@ const WORK = [
     tag: "Five characters from one toy box.",
     desc: "A one-wheeled robot fox, a young inventor, a hover-pod racer, a petal-headed alien and a villain whose thoughts won’t fit in his head. Drawn first, then modelled, lit and animated in Blender.",
     parts: [["Drawn first", "Every character started as a pencil sketch, and the 3D models are built from the measurements of those drawings."]],
-    tools: ["Blender"],
+    tools: ["Blender", "Claude"],
     links: [["Meet them in the Blender Library", "#p-blender-library"]],
     cover: { kind: "v", src: "g/fusejuno.mp4", poster: "g/fusejuno.webp", w: 1280, h: 720, cap: "The cast of Brightside" }   /* the page itself is bright/story.js */
   },
@@ -224,7 +225,7 @@ const WORK = [
       ["The flight", "It’s one continuous journey, driven by scrolling. Each planet brings its own colour and its name hangs in space beside it."],
       ["Looking back", "Hold a button at any point to see the Sun shrinking behind you. The facts come from NASA and are linked."]
     ],
-    tools: ["three.js", "WebGL", "JavaScript"],
+    tools: ["three.js", "WebGL", "JavaScript", "Claude"],
     links: [["Visit the Leave the Sun Behind website", site("leave-the-sun", "BktUzmFZJuYqW5KiJMTSzG")]],
     cover: { kind: "v", src: "g/solar.mp4", poster: "g/solar.webp", w: 1280, h: 720, cap: "From Venus to Earth" },
     media: [i("w-solar-3.webp", 1280, 720, "Through the asteroid belt"), i("w-solar-5.webp", 1280, 720, "Between Saturn and its rings")],
@@ -240,7 +241,7 @@ const WORK = [
       ["The light", "You see the outline before you see the product. Scrolling moves the film."],
       ["The site", "The words stretch and tighten as you pass, and you can hear a noisy room go quiet when the earbuds go in."]
     ],
-    tools: ["Blender", "JavaScript"],
+    tools: ["Blender", "JavaScript", "Claude"],
     links: [["Visit the Umbra website", site("umbra", "TUHnzdU3XhEChHWStsaJey")]],
     cover: { kind: "v", src: "g/umbralight.mp4", poster: "g/umbralight.webp", w: 1920, h: 1080, cap: "Move, and the light follows you" },
     media: [i("umbra-lit.jpg", 1300, 1300, "The earbuds with the lights up"), i("umbra-dark.jpg", 1300, 1300, "Only the edges showing"), v("umbra", 1920, 1080, "The launch film"), i("w-umbra-7.webp", 1280, 720, "Made to vanish")],
@@ -255,7 +256,7 @@ const WORK = [
       ["The flock", "The birds, the water and the sky are all drawn in code. You can change the colour of the flock and the way it flies."],
       ["Under the scene", "There’s a proper sales page, with prices, questions and a form that writes your brief for you."]
     ],
-    tools: ["three.js", "GSAP", "JavaScript"],
+    tools: ["three.js", "GSAP", "JavaScript", "Claude"],
     links: [["Visit the Lagoon website", site("lagoon", "Cj83JrfyTEan86USdnUn4G")]],
     cover: { kind: "v", src: "g/lagoon.mp4", poster: "g/lagoon.webp", w: 1280, h: 720, cap: "Scroll, and the flock takes off" },
     media: [i("w-lagoon-0.webp", 1280, 720, "The name stands in the water"), i("w-lagoon-5.webp", 1280, 720, "Three clear offers over the evening sky")],
@@ -271,7 +272,7 @@ const WORK = [
       ["Cans and fruit", "I modelled them in Blender. About 17,000 water drops sit on each can, and they turn with it."],
       ["The website", "The turn is 144 rendered frames tied to your scrolling, so you can stop halfway or turn it back. Then you fill your own crate of 24."]
     ],
-    tools: ["Blender", "GSAP", "JavaScript"],
+    tools: ["Blender", "GSAP", "JavaScript", "Claude"],
     links: [["Visit the rind website", site("rind", "WffuiPSN8A6P1fekBSTjNZ")]],
     cover: { kind: "v", src: "g/rindturn.mp4", poster: "g/rindturn.webp", w: 1280, h: 720, cap: "Lime turns into lemon" },
     media: [i("w-peel-5.webp", 1280, 720, "What’s in the can, poured as you scroll"), i("w-peel-6.webp", 1280, 720, "The glass fills and the page fills with it")],
@@ -286,7 +287,7 @@ const WORK = [
       ["What’s in it", "Robots and other characters, a tractor, light, glass, water, and a pair of earbuds modelled, rigged and animated from scratch."],
       ["Where it goes", "The tractor, the robots, the drinks can and the earbuds all have projects of their own on this site."]
     ],
-    tools: ["Blender"],
+    tools: ["Blender", "Claude"],
     links: [["Drive the tractor in 3D", "https://vincentkerrie13-design.github.io/fallow-180/"]],
     cover: { kind: "f", src: "m/fallow-harvest.mp4", poster: "m/fallow-harvest.jpg", w: 1920, h: 1080, cap: "The Fallow 180 tractor at work in the harvest" },
     /* one page for all the Blender work: heading, then file (without its ending), the ending of its still, and its name */
@@ -311,7 +312,7 @@ const act = (of, name, line, src) => ({ type: "elearning", of, name, line, kind:
 
 const PIECES = [
   /* animation */
-  film("animation", "small-hours", "Have a Splendid Day", "A children’s film with four robots.", "splendid", "m/splendid.webp", "6:23", "splendid", { subs: "m/splendid.vtt" }),
+  film("animation", "small-hours", "Have a Splendid Day", "A children’s film with four robots.", "splendid", "m/splendid.webp", "6:38", "splendid", { subs: "m/splendid.vtt" }),
   film("animation", "ray-ban-rock-on", "Rock On", "The Ray-Ban campaign film.", "rockon", "m/rockon.jpg", "0:49", "rockon"),
   film("animation", "house-of-feline", "House of Feline", "Eight cats and one brand film.", "hof-film", "m/hof-film.jpg", "0:56", "hoffilm"),
   film("animation", "elearning-factory", "E-Learning Factory", "The product film.", "elf-film", "m/elf-film.jpg", "1:13", "factory"),

@@ -48,8 +48,8 @@ summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;mi
 .name{position:absolute;z-index:1;left:5%;right:5%;bottom:0;height:12%;display:flex;justify-content:space-between;align-items:center;gap:1em;color:var(--n)}.name b{white-space:nowrap;font:400 clamp(22px,2.1vw,42px)/1 BX}.name i{font:600 clamp(17px,1.1vw,21px)/1 BG}.who:nth-child(-n+2) .name b{font-size:clamp(24px,2.9vw,56px)}
 /* night */
 .plan{background:var(--lime);color:var(--ink);display:flex;flex-direction:column;justify-content:space-between;gap:1em;padding:clamp(20px,2.6vw,50px)}.plan b{font-weight:600}.plan .x{font-size:clamp(28px,2.75vw,56px);line-height:1}.plan .btn{align-self:flex-start}.lair{grid-template-columns:2fr 1fr}.x.in{animation:pop .5s var(--ease)}@keyframes pop{from{transform:translateY(8%) scale(.94)}}
-.shop{margin-top:1.1em}.visit{display:inline-flex;align-items:center;justify-content:space-between;gap:24px;padding:16px 20px 16px 28px;min-height:72px;border-radius:999px;background:var(--ink);color:var(--lime);font-weight:700;font-size:22px;line-height:28px;text-decoration:none}.visit svg{flex:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-footer{padding:clamp(40px,6vw,110px) calc((100% - var(--content,94vw))/2) clamp(40px,5vw,90px);font-size:13px;line-height:1.5;color:#5b606a}footer>*{max-width:46em}footer .visit{font-size:22px;color:var(--lime)}footer .shop{margin:0 0 2.4em}
+.shop{margin-top:1.1em}.visit{display:inline-flex;align-items:center;justify-content:space-between;gap:24px;padding:16px 20px 16px 28px;min-height:72px;border-radius:999px;background:var(--ink);color:var(--lime);font-weight:700;font-size:22px;line-height:28px;text-decoration:none}.used{--used:var(--ink);--used-on:var(--lime)} .visit svg{flex:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+footer{padding:clamp(40px,6vw,110px) calc((100% - var(--content,94vw))/2) clamp(40px,5vw,90px);font-size:13px;line-height:1.5;color:#5b606a}footer>*{max-width:46em}footer .visit{font-size:22px;color:var(--lime)}footer .shop{margin:0 0 2.4em;max-width:none;display:flex;justify-content:flex-end}
 .pg.js .tile,.pg.js .who,.pg.js .mid,.pg.js .intro>*{opacity:0;transform:translateY(28px)}.pg.js .seen{opacity:1!important;transform:none!important;transition:opacity .6s,transform .9s var(--ease),background-color .5s}.pg.js .hero{opacity:1;transform:none}
 @media(max-width:700px){
  .intro,.g,.lair{grid-template-columns:1fr}.intro{gap:12px}.hero{aspect-ratio:1400/1800}
@@ -110,8 +110,8 @@ export function openStory(el, p, prev, next, { link }) {
   el.innerHTML = `<div class="bright" data-ground="paper"></div>
   <nav class="turn g" aria-label="More projects" data-ground="p-${next.id}" style="--c:${next.hero[0]};--on:${next.hero[1]}"><a href="#work"><span>Back to</span>All work</a><a href="${link(prev)}"><span>Previous</span>${prev.name}</a><a href="${link(next)}"><span>Next</span>${next.name}</a></nav>`;
   const root = el.firstElementChild.attachShadow({ mode: "open" }), ac = new AbortController(), eyes = [];
-  root.innerHTML = `<style>${CSS}</style><div class="pg">${HTML}</div>`;
-  root.querySelectorAll(".shop").forEach(s => p.links && typeof visitTag === "function" ? s.innerHTML = visitTag(p.links[0]) : s.remove());
+  root.innerHTML = `<style>${CSS}${USED_CSS}</style><div class="pg">${HTML}</div>`;
+  root.querySelector(".shop").insertAdjacentHTML("beforebegin", usedTag(p.tools)); root.querySelectorAll(".shop").forEach(s => p.links && typeof visitTag === "function" ? s.innerHTML = visitTag(p.links[0]) : s.remove());
   st = { el, ac, eyes, timer: page(root, ac.signal, (f, o) => { const io = new IntersectionObserver(f, o); eyes.push(io); return io; }) };
   const h = root.querySelector("h1"); setTimeout(() => h.isConnected && h.focus({ preventScroll: true }));
 }

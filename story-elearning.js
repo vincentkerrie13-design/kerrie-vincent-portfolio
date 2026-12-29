@@ -23,7 +23,7 @@ const PAL = {
 };
 const cast = {}, person = k => cast[k] ||= people(PAL[k][0], PAL[k][1], PAL[k][2], k === "start" ? "#ffe07a" : PAL[k][3]);
 const fade = (a, b, t) => PAL[a].map((c, i) => str(mixc(hx3(c), hx3(PAL[b][i]), t)));
-const WHO = [["amara", "Amara"], ["tomas", "Tomas"], ["priya", "Priya"], ["kwame", "Kwame"], ["lena", "Lena"], ["yusuf", "Yusuf"], ["mei", "Mei"], ["rosa", "Rosa"], ["ade", "Ade"], ["nadia", "Nadia"]];
+const WHO = [["amara", "Amara"], ["tomas", "Tomas"], ["priya", "Priya"], ["kwame", "Kwame"], ["lena", "Lena"], ["yusuf", "Yusuf"], ["mei", "Mei"], ["rosa", "Rosa"], ["ade", "Ade"], ["nadia", "Nadia"], ["eli", "Eli"], ["grace", "Grace"]];
 
 /* ---------- drawing. One unit is one film pixel; every canvas is scaled to fit ---------- */
 const rgba = (h, a) => { const q = hx3(h); return `rgba(${q[0]},${q[1]},${q[2]},${a})`; };
@@ -55,7 +55,7 @@ function walker(g, pal, x, y, o) {
   g.fillStyle = "rgba(15,20,40,.18)"; g.beginPath(); g.ellipse(x, y + 7, 72 - lift * .1, 10, 0, 0, TAU); g.fill();
   y -= 4 + lift;
   if (o.carry) {
-    const n = o.boxes || 0, top = y - HS * ((o.who || st.who) === 'amara' ? 82 : 68) - wob;
+    const n = o.boxes || 0, top = y - HS * ({ amara: 82, ade: 80, rosa: 84 }[o.who || st.who] || 78) - wob;
     for (let q = Math.ceil(n); q > 0; q--) { const e = out(clamp(n - q + 1)); g.save(); g.globalAlpha = clamp(e * 2); g.translate(x + Math.sin(o.t * 6 - q * .5) * q * 1.6 * (run ? 1 : .3), top - 8 - q * 34 - (1 - e) * 130); g.rotate(Math.sin(o.t * 5 + q) * .016 * q * (run ? 1 : .3)); g.fillStyle = BOX[q]; rr(g, -82, -16, 164, 33, 7); g.fill(); g.fillStyle = "rgba(20,26,44,.24)"; rr(g, -62, -4, 70, 7, 3); g.fill(); g.restore(); }
     g.fillStyle = "#fff"; rr(g, x - 92, top - 15, 184, 30, 6); g.fill(); g.fillStyle = "#111"; g.font = "700 20px 'Host Grotesk'"; g.textAlign = "center"; g.fillText("Script", x, top + 7);
   }
@@ -134,7 +134,7 @@ function strip(cv, pal, t) {
   road(g, PAL[pal], W, GY, 400, 0, mode === "end" ? W * (s ? 1 : inn) : x, .62);
   const act = st.act[mode], u = act ? t - act.at : 99, glad = act?.ok;
   if (mode === "end") {
-    const others = WHO.map(w => w[0]).filter(w => w !== st.who), n = Math.min(9, Math.floor((W - 260) / 128)), gap = 128, x0 = W / 2 - n * gap / 2;
+    const others = WHO.map(w => w[0]).filter(w => w !== st.who), n = Math.min(11, Math.floor((W - 260) / 128)), gap = 128, x0 = W / 2 - n * gap / 2;
     others.slice(0, n).forEach((id, i) => { const e = s ? 1 : spr(t - (st.party ?? 1e9) - i * .07, .5, .6); if (e <= .01) return; g.save(); g.beginPath(); g.rect(0, 0, W, GY + 1); g.clip(); g.translate(x0 + (i + 1) * gap, GY - 4 + (1 - e) * 300 - (s ? 0 : Math.abs(Math.sin(t * 4.6 + i * .7)) * 22 * clamp(e))); g.scale(3.6, 3.6); person(["blue", "green", "purple", "start"][i % 4])(g, id, { pose: "cheer", t: t + i, mood: "glad" }); g.restore(); });
     walker(g, pal, mix(-140, x0, inn), GY, { t, p: x / HS / 10.5, pose: run ? "run" : "cheer", mood: "glad", lift: run || s ? 0 : Math.abs(Math.sin(t * 4.6)) * 26 });
     confetti(g, t - (st.party ?? 1e9), W, 400); return;
@@ -151,7 +151,7 @@ const COURSES = [
   { pal: "indigo", id: "what-you-walk-past", clip: "elf-call", h: "It’s a game. <br><em>Go and play.</em>", p: "The rules become a game. You walk to the answer you would stand behind.", alt: "A small character jumps to answer A in the course’s own game" }
 ];
 const canvas = (mode, pal, x) => `<canvas class="ef-strip" data-strip="${mode}" data-pal="${pal}" data-x="${x}" aria-hidden="true"></canvas>`;
-const OLD = "how it landed.", NEW = "the effect it had.";
+const OLD = "Friday", NEW = "Monday";
 
 export function openStory(el, p, prev, next, { link, tint }) {
   closeStory();
@@ -159,7 +159,7 @@ export function openStory(el, p, prev, next, { link, tint }) {
   st = { el, ac, who, act: {}, t: 0, tries: 0, right: 0, dirty: true, vis: new Set(), party: null };
   el.innerHTML = `<div class="ef">
   <section class="ef-top" data-ground="elearning"><div class="g">
-    <div class="ttl"><h1 tabindex="-1">E-Learning Factory</h1><p class="lead">${p.desc}</p>${visitTag(["Take a finished course", byId[COURSES[0].id].links[0][1]])}</div>
+    <div class="ttl"><h1 tabindex="-1">E-Learning Factory</h1><p class="lead">${p.desc}</p>${usedTag(p.tools)}${visitTag(["Take a finished course", byId[COURSES[0].id].links[0][1]])}</div>
     <span class="slot" data-shape="elearning" data-ground="elearning" data-rot="-.25,-.4,.05" style="--img:${svgUrl("elearning")}"></span></div>
     ${canvas("start", "start", .2)}
     <div class="ef-who"><div class="g"><fieldset><legend>Pick who walks the road with you</legend><div>${WHO.map(([id, n]) => `<label><input type="radio" name="ef-who" value="${id}"${id === who ? " checked" : ""}><span><canvas width="176" height="208" data-who="${id}"></canvas><b>${n}</b></span></label>`).join("")}</div></fieldset></div></div>
@@ -188,10 +188,10 @@ export function openStory(el, p, prev, next, { link, tint }) {
     ${canvas("try", "sun", .2)}</section>
 
   <section class="ef-line" data-ground="ef-purple" style="--a:${PAL.purple[0]};--k:${PAL.purple[1]}"><div class="g">
-    <div class="txt"><h2>Change a line? <br><em>Minutes.</em></h2><p class="lead">No going back to the studio.</p></div>
-    <div class="card"><p class="old">What you meant has never been the test.</p><p class="new">What matters is <span>${OLD}</span></p><div class="wave" aria-hidden="true">${Array.from({ length: 64 }, (_, i) => `<i style="--h:${(.12 + .88 * Math.abs(Math.sin(i * 1.93) * Math.sin(i * .37 + .6))).toFixed(2)};--j:${(.12 + .88 * Math.abs(Math.sin(i * 1.31 + 1) * Math.cos(i * .21))).toFixed(2)};--d:${i}"></i>`).join("")}</div>
-      <button type="button" class="btn">Change the line and hear it</button></div></div>
-    <audio src="m/elf-line.mp3" preload="none"></audio></section>
+    <div class="txt"><h2>One word changed. <br><em>Fixed in minutes.</em></h2><p class="lead">Say the deadline moves after your course is finished. I type the new day and the same AI voice reads the line again, so nobody has to book a studio.</p></div>
+    <div class="card"><p class="old">Your course says</p><p class="new">“Please finish this course by <span>${OLD}</span>.”</p><div class="wave" aria-hidden="true">${Array.from({ length: 64 }, (_, i) => `<i style="--h:${(.12 + .88 * Math.abs(Math.sin(i * 1.93) * Math.sin(i * .37 + .6))).toFixed(2)};--j:${(.12 + .88 * Math.abs(Math.sin(i * 1.31 + 1) * Math.cos(i * .21))).toFixed(2)};--d:${i}"></i>`).join("")}</div>
+      <div class="two"><button type="button" class="btn" data-say="old">Hear the line</button><button type="button" class="btn" data-say="new">Change it to Monday</button></div></div></div>
+    <audio preload="none"></audio></section>
 
   <section class="ef-bills" data-ground="ef-green" style="--a:${PAL.green[0]};--k:${PAL.green[1]}"><div class="stick"><div class="g"><h2>Lower cost, because <em>these are gone.</em></h2><p class="vh">${BLK.join(", ")}.</p></div><canvas aria-hidden="true"></canvas><p class="g bills-still">${BLK.join(", ")}.</p></div></section>
 
@@ -212,11 +212,14 @@ export function openStory(el, p, prev, next, { link, tint }) {
     qa(".ans button").forEach(x => x.setAttribute("aria-pressed", x === b)); st.act.try = { at: st.t, ok }; st.dirty = true;
     q(".verdict").innerHTML = ok ? "<strong>That’s it.</strong> A criterion invented mid-discussion is a description of whoever is already in front of you, written down after the fact." : "<strong>Not quite.</strong> Would it have been on the list before anyone walked in? Have another go."; summary();
   });
-  const au = q("audio"), card = q(".card"), span = q(".new span"), cb = q(".card button");
-  on(cb, "click", () => {
-    clearInterval(st.typing); card.classList.remove("done", "play"); let n = 0; const go = () => { card.classList.add("done"); void card.offsetWidth; card.classList.add("play"); au.currentTime = 0; au.play().catch(() => {}); cb.textContent = "Hear it again"; };
-    if (still() || span.textContent === NEW) { span.textContent = NEW; return go(); }
-    span.textContent = ""; st.typing = setInterval(() => { span.textContent = NEW.slice(0, ++n); if (n >= NEW.length) { clearInterval(st.typing); go(); } }, 45);
+  /* the line as first recorded, then with one word retyped and read again by the same voice */
+  const au = q(".ef-line audio"), card = q(".card"), span = q(".new span");
+  const speak = day => { au.src = `m/elf-${day.toLowerCase()}.mp3`; card.classList.toggle("done", day === NEW); card.classList.remove("play"); void card.offsetWidth; card.classList.add("play"); au.play().catch(() => {}); };
+  on(card, "click", e => {
+    const b = e.target.closest("[data-say]"); if (!b) return;
+    clearInterval(st.typing); au.pause(); const day = b.dataset.say === "new" ? NEW : OLD;
+    if (still() || span.textContent === day) { span.textContent = day; return speak(day); }
+    span.textContent = "\u200b"; let n = 0; st.typing = setInterval(() => { span.textContent = day.slice(0, ++n); if (n >= day.length) { clearInterval(st.typing); speak(day); } }, 70);
   });
   on(q("[data-again]"), "click", () => { const h = q("h1"); window.lenis ? window.lenis.scrollTo(0, { duration: 1.6 }) : scrollTo(0, 0); h.focus({ preventScroll: true }); });
   on(q(".t1 a"), "click", e => { e.preventDefault(); const y = q("#ef-sources").getBoundingClientRect().top + scrollY - 90; window.lenis ? window.lenis.scrollTo(y, { duration: 1.2 }) : scrollTo(0, y); });
